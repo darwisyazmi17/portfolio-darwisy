@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Packages — Global Vacation Centre</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a1628;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(10, 22, 40, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 1000;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .small-logo { width: 44px; height: 44px; }
+
+    .gvc-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f4a261;
+    }
+
+    .GVC-text span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .home, .about, .services, .packages, .destinations {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: #c8d8f0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .home:hover, .about:hover, .services:hover,
+    .packages:hover, .destinations:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .packages {
+      background: rgba(244, 162, 97, 0.15);
+      color: #f4a261;
+    }
+
+    .book-now {
+      padding: 9px 22px;
+      border: none;
+      background: linear-gradient(135deg, #f4a261, #e76f51);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: all 0.3s;
+    }
+
+    .book-now:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(244, 162, 97, 0.45);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-hero {
+      padding-top: 130px;
+      padding-bottom: 60px;
+      padding-left: 40px;
+      padding-right: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-tag {
+      display: inline-block;
+      background: rgba(244, 162, 97, 0.15);
+      border: 1px solid rgba(244, 162, 97, 0.4);
+      color: #f4a261;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .big-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .big-text span { color: #f4a261; }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #c8d8f0;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── PACKAGES GRID ── */
+    .box0 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 40px;
+      animation: fadeUp 1s ease-out 0.2s both;
+    }
+
+    /* base card */
+    .box1, .box2, .box3 {
+      border-radius: 22px;
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .box1:hover, .box2:hover, .box3:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Budget — bronze/copper */
+    .box1 {
+      background: linear-gradient(145deg, #2a1a0e, #3d2510);
+      border: 1px solid rgba(176, 141, 87, 0.3);
+    }
+
+    /* Standard — silver */
+    .box2 {
+      background: linear-gradient(145deg, #1a1f2e, #232b3e);
+      border: 1px solid rgba(192, 192, 192, 0.25);
+    }
+
+    /* Luxury — gold */
+    .box3 {
+      background: linear-gradient(145deg, #2a1f00, #3d2e00);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    /* POPULAR badge on luxury */
+    .box3::before {
+      content: '⭐ POPULAR';
+      position: absolute;
+      top: 22px; right: -28px;
+      background: linear-gradient(135deg, #f4a261, #e76f51);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 42px;
+      transform: rotate(45deg);
+    }
+
+    /* tier label */
+    .tier-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .box1 .tier-label { color: #B08D57; }
+    .box2 .tier-label { color: #a0aec0; }
+    .box3 .tier-label { color: #ffd166; }
+
+    .box1 h3, .box2 h3, .box3 h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .box1 .price { color: #B08D57; }
+    .box2 .price { color: #a0aec0; }
+    .box3 .price { color: #ffd166; }
+
+    .desc {
+      font-size: 13px;
+      color: #c8d8f0;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex: 1;
+    }
+
+    .features li {
+      font-size: 13px;
+      color: #c8d8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 300;
+    }
+
+    .features li::before {
+      content: '✓';
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .box1 .features li::before { color: #B08D57; }
+    .box2 .features li::before { color: #a0aec0; }
+    .box3 .features li::before { color: #ffd166; }
+
+    /* buttons */
+    .button1, .button2, .button3 {
+      width: 100%;
+      padding: 13px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .button1 {
+      background: transparent;
+      border: 2px solid #B08D57;
+      color: #B08D57;
+    }
+
+    .button1:hover {
+      background: #B08D57;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(176, 141, 87, 0.35);
+    }
+
+    .button2 {
+      background: transparent;
+      border: 2px solid #a0aec0;
+      color: #a0aec0;
+    }
+
+    .button2:hover {
+      background: #a0aec0;
+      color: #1a1f2e;
+      box-shadow: 0 8px 20px rgba(160, 174, 192, 0.3);
+    }
+
+    .button3 {
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      border: none;
+      color: #1a1000;
+    }
+
+    .button3:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 209, 102, 0.4);
+    }
+
+    /* ── COMPARISON NOTE ── */
+    .note-strip {
+      text-align: center;
+      padding: 0 40px 70px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .note-strip p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .note-strip p span {
+      color: #f4a261;
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      padding: 28px;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 13px;
+    }
+
+    footer span { color: #f4a261; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="header">
+    <div class="left">
+      <div class="small-logo">
+        <img class="gvc-logo" src="images/GVC logo.jpeg" alt="GVC Logo">
+      </div>
+      <div class="GVC-text">
+        <span>GLOBAL VACATION CENTRE</span>
+      </div>
+    </div>
+    <div class="right">
+      <div><button class="home" onclick="window.location.href='index.html'">Home</button></div>
+      <div><button class="about" onclick="window.location.href='about.html'">About</button></div>
+      <div><button class="services" onclick="window.location.href='services.html'">Services</button></div>
+      <div><button class="packages" onclick="window.location.href='packages.html'">Packages</button></div>
+      <div><button class="destinations" onclick="window.location.href='destinations.html'">Destinations</button></div>
+      <div><button class="book-now" onclick="window.location.href='contact.html'">Book Now</button></div>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <div class="page-tag">💼 Travel Plans</div>
+    <h1 class="big-text">Travel Packages <span>&</span> Pricing</h1>
+    <p class="page-subtitle">Flexible travel packages to suit different preferences and budgets.</p>
+  </div>
+
+  <!-- PACKAGES -->
+  <div class="box0">
+
+    <!-- BUDGET -->
+    <div class="box1">
+      <div class="tier-label">Budget Tier</div>
+      <h3>Budget Package</h3>
+      <div class="price">RM400 – RM800 / person</div>
+      <p class="desc">Best for backpackers and students looking for affordable travel options.</p>
+      <hr class="divider">
+      <ul class="features">
+        <li>Hostels or 3-star hotels</li>
+        <li>Basic ground transportation</li>
+        <li>Self-guided itineraries</li>
+        <li>Budget-friendly destinations</li>
+      </ul>
+      <button class="button1">GET STARTED</button>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="box2">
+      <div class="tier-label">Standard Tier</div>
+      <h3>Standard Package</h3>
+      <div class="price">RM1,000 – RM2,500 / person</div>
+      <p class="desc">Best for couples and small families who want comfort at a reasonable price.</p>
+      <hr class="divider">
+      <ul class="features">
+        <li>4-star hotels</li>
+        <li>Regional flights covered</li>
+        <li>Professional tour guides</li>
+        <li>Selected meal packages</li>
+      </ul>
+      <button class="button2">GET STARTED</button>
+    </div>
+
+    <!-- LUXURY -->
+    <div class="box3">
+      <div class="tier-label">Luxury Tier</div>
+      <h3>Luxury Package</h3>
+      <div class="price">RM3,500 – RM7,500 / person</div>
+      <p class="desc">Best for honeymooners and luxury seekers who desire premium experiences.</p>
+      <hr class="divider">
+      <ul class="features">
+        <li>5-star resorts &amp; suites</li>
+        <li>Private tours &amp; VIP access</li>
+        <li>All meals &amp; transfers included</li>
+        <li>Concierge &amp; personal assistant</li>
+      </ul>
+      <button class="button3">GET STARTED</button>
+    </div>
+
+  </div>
+
+  <!-- NOTE -->
+  <div class="note-strip">
+    <p>Not sure which package fits you? <span>Contact us</span> and our travel experts will help you find the perfect plan for your journey.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>Global Vacation Centre</span>. All rights reserved. | Good Value, Travel GVC™</p>
+  </footer>
+
+</body>
+</html>
